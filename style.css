@@ -1,236 +1,93 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    font-family: Arial, sans-serif;
-    background-color: #fffdf8;
-    color: #292820;
-    line-height: 1.6;
+    font-family: Arial;
+    margin: 0;
+    background-color: #fff8ef;
 }
 
-a {
+header {
+    background-color: #f58c14;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #333;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
     text-decoration: none;
-    color: inherit;
+    margin: 10px;
+}
+
+section {
+    padding: 25px;
+    margin: 15px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+h2 {
+    color: #d96820;
 }
 
 button {
+    background-color: #e87524;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
     cursor: pointer;
-    font-family: inherit;
+    border-radius: 5px;
 }
 
-.section {
-    padding: 70px 8%;
+button:hover {
+    background-color: #b84e12;
 }
 
+/* Food cards side by side */
 
-/* HEADER */
-
-.site-header {
+.food-container {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 8%;
-    background-color: #ffffff;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.brand-mark {
-    background-color: #d97736;
-    color: white;
-    padding: 10px;
-    border-radius: 10px;
-}
-
-.brand-accent {
-    color: #d97736;
-}
-
-.brand small {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #888;
-}
-
-#mainNav {
-    display: flex;
-    gap: 22px;
-}
-
-#mainNav a {
-    font-size: 14px;
-    font-weight: 600;
-    color: #555;
-}
-
-#mainNav a:hover {
-    color: #d97736;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 25px;
-}
-
-
-/* BUTTONS */
-
-.btn {
-    display: inline-block;
-    padding: 12px 22px;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn-primary {
-    background-color: #d97736;
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: #ad5420;
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background: transparent;
-    border: 1px solid #d97736;
-    color: #d97736;
-}
-
-
-/* HOME PAGE */
-
-.hero {
-    min-height: 550px;
-    padding: 70px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    background-color: #f8f0e5;
-}
-
-.hero-content {
-    flex: 1;
-}
-
-.welcome {
-    color: #d97736;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.hero h1 {
-    font-size: 55px;
-    line-height: 1.3;
-    margin: 20px 0;
-    color: #292820;
-}
-
-.hero h1 span {
-    color: #d97736;
-}
-
-.description {
-    color: #777;
-    max-width: 450px;
-    margin-bottom: 25px;
-}
-
-.hero-buttons {
-    display: flex;
-    align-items: center;
-    gap: 20px;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
-.primary-btn {
-    background-color: #d97736;
+.food {
+    background-color: #fff0df;
+    padding: 15px;
+    width: 180px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.cart {
+    background-color: #fff0df;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+footer {
+    background-color: #333;
     color: white;
-    padding: 13px 22px;
-    border-radius: 6px;
+    text-align: center;
+    padding: 15px;
 }
 
-.secondary-btn {
-    color: #d97736;
-    font-weight: bold;
-}
+/* Mobile screen */
 
-.hero-stats {
-    display: flex;
-    gap: 45px;
-    margin-top: 40px;
-}
-
-.hero-stats h2 {
-    color: #d97736;
-    font-size: 25px;
-}
-
-.hero-stats p {
-    color: #777;
-    font-size: 13px;
-}
-
-.hero-image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
-
-.hero-image img {
-    width: 100%;
-    max-width: 380px;
-    height: 350px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 45px 5%;
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 5px;
     }
 
-    .hero h1 {
-        font-size: 38px;
+    .food {
+        width: 100%;
     }
-
-    .hero-buttons,
-    .hero-stats {
-        justify-content: center;
-    }
-
-    
-
 }
