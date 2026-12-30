@@ -1,75 +1,19 @@
 
-function welcome() {
-    alert("Welcome to Campus Canteen!");
-}
-
 // Module 1: Variables
 
 function showVariables() {
-
     var name = "Campus Canteen";
     let price = 80;
     const gst = 5;
 
     document.getElementById("varResult").innerHTML =
-        name + "<br>Price: " + price + "<br>GST: " + gst + "%";
+        name + "<br>Price: ₹" + price + "<br>GST: " + gst + "%";
 
     console.log(name, price, gst);
 }
 
-// Module 2: Functions
 
-function showFunction() {
 
-    function add(a, b) {
-        return a + b;
-    }
-
-    document.getElementById("funResult").innerHTML =
-        "Addition: " + add(10, 20);
-}
-
-// Module 3: Events
-
-document.getElementById("eventBtn").onclick = function() {
-
-    document.getElementById("eventResult").innerHTML =
-        "Button Click Event Worked!";
-
-};
-
-// Module 4: Event Triggers
-
-function triggerEvent() {
-
-    document.getElementById("eventBtn").click();
-
-    document.getElementById("triggerResult").innerHTML =
-        "Event Triggered Successfully!";
-
-}
-
-// Module 5: Popup Boxes
-
-function showAlert() {
-    alert("Order Successful!");
-}
-
-function showConfirm() {
-
-    let answer = confirm("Do you want to continue?");
-
-    document.getElementById("popupResult").innerHTML =
-        answer ? "Confirmed!" : "Cancelled!";
-}
-
-function showPrompt() {
-
-    let name = prompt("Enter your name");
-
-    document.getElementById("popupResult").innerHTML =
-        "Welcome " + name;
-}
 
 // Shopping Cart
 
@@ -77,36 +21,132 @@ let items = 0;
 let amount = 0;
 
 function addCart(price) {
-
-    items++;
+    items = items + 1;
     amount = amount + price;
 
-    document.getElementById("items").innerHTML = items;
-    document.getElementById("amount").innerHTML = amount;
-
+    updateCart();
 }
+
+function updateCart() {
+    document.getElementById("items").innerHTML = items;
+    document.getElementById("amount").innerHTML = "₹" + amount;
+}
+
 
 // Place Order
 
 function placeOrder() {
 
-    if (items == 0) {
-        alert("Please add food items!");
-    } else {
+    if (items === 0) {
+        alert("Please add food items to your cart!");
+        return;
+    }
 
-        let answer = confirm("Confirm your order?");
+    let answer = confirm("Do you want to place your order?");
 
-        if (answer) {
-            let name = prompt("Enter your name");
+    if (answer) {
+        let customerName = prompt("Enter your name:");
 
-            if (name != null && name.trim() != "") {
-                alert("Thank you " + name + "! Order Placed.");
-                items = 0;
-                amount = 0;
+        if (customerName !== null && customerName.trim() !== "") {
+            alert("Thank you " + customerName +
+                "! Your order has been placed successfully.");
 
-                document.getElementById("items").innerHTML = items;
-                document.getElementById("amount").innerHTML = amount;
-            }
+            items = 0;
+            amount = 0;
+
+            updateCart();
         }
     }
+}
+
+
+/* Typewriter.js - Header Animation */
+
+let typing = document.getElementById("typing");
+
+if (typing) {
+    new Typewriter(typing, {
+        loop: true,
+        delay: 60
+    })
+    .typeString("Welcome to Campus Canteen!")
+    .pauseFor(1500)
+    .deleteAll()
+    .typeString("Campus Canteen")
+    .pauseFor(1500)
+    .deleteAll()
+    .start();
+}
+
+
+
+VanillaTilt.init(
+    document.querySelectorAll(".food"),
+    {
+        max: 10,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.2
+    }
+);
+
+
+
+/* Library 2: Particles.js */
+
+if (document.getElementById("particles-js")) {
+
+    particlesJS("particles-js", {
+
+        particles: {
+            number: {
+                value: 40
+            },
+
+            color: {
+                value: "#e7500a"
+            },
+
+            shape: {
+                type: "circle"
+            },
+
+            opacity: {
+                value: 0.5
+            },
+
+            size: {
+                value: 4
+            },
+
+            move: {
+                enable: true,
+                speed: 2
+            },
+
+            line_linked: {
+                enable: true,
+                distance: 150,
+                color: "#e65e10",
+                opacity: 0.3,
+                width: 1
+            }
+        },
+
+        interactivity: {
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "grab"
+                },
+
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                }
+            }
+        }
+
+    });
+
 }

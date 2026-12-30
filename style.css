@@ -2,7 +2,7 @@
 body {
     font-family: Arial;
     margin: 0;
-    background-color: #fff8ef;
+    background-color: #eaf1e6;
 }
 
 header {
@@ -12,17 +12,9 @@ header {
     padding: 20px;
 }
 
-nav {
-    background-color: #333;
-    padding: 15px;
-    text-align: center;
-}
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-}
+
+
 
 section {
     padding: 25px;
@@ -73,7 +65,7 @@ button:hover {
 }
 
 footer {
-    background-color: #333;
+    background-color: #eb830c;
     color: white;
     text-align: center;
     padding: 15px;
@@ -90,4 +82,56 @@ footer {
     .food {
         width: 100%;
     }
+}
+
+
+/* Animated header text */
+
+header {
+    text-align: center;
+}
+
+#typing {
+    color: white;
+    font-size: 50px;
+    margin-top: 10px;
+    min-height: 30px;
+}
+
+
+/* 3D food card effect */
+
+.food {
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.food:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+
+
+/* Particles background */
+
+#home {
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+}
+
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.home-content {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
 }
